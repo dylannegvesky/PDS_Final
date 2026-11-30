@@ -39,7 +39,7 @@
 - **Lags:** `imc_lag1`, `imc_lag2`, `wind_kt_lag1`, `wind_kt_lag2`.
 
 **Runways and wind, hour t.** A runway end is usable if the crosswind is ≤ 20 kt and the tailwind ≤ 5 kt.
-- `n_usable_ends` (out of 6), `frac_usable`.
+- `n_usable_ends` (out of 6 at EWR; the total depends on each airport's layout), `frac_usable`.
 - `n_usable_physical`: physical runways with a usable end.
 - `n_usable_headings`: usable directions, with parallel runways counted once.
 - `n_usable_ils_ends`: usable ends with an instrument landing system.

@@ -17,6 +17,9 @@ dependencies = [
     "holidays",
     "scikit-learn",
     "nbconvert",
+    "matplotlib",
+    "lightgbm",
+    "xgboost",
 ]
 
 [project.scripts]

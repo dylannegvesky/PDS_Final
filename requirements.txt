@@ -7,3 +7,7 @@ timezonefinder
 holidays
 scikit-learn
 nbconvert
+# EDA and modeling
+matplotlib
+lightgbm
+xgboost

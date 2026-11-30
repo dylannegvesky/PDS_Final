@@ -29,9 +29,17 @@ reports/         writeups
 | `05_runway_wind` | Crosswind/headwind per runway end → usable runway counts per hour |
 | `06_build_dataset` | Joins everything, builds the 1/3/6-hour-ahead labels, runs the leakage check and label sanity checks → `data/processed/{APT}_hourly.parquet` |
 
-Setup: `uv pip install -r requirements.txt`, then run `src/data/01`–`06` top to bottom. Settings (study airports, months, IATA→FAA airport codes, wind limits, label thresholds) are in `src/config.ipynb`.
+Setup:
+```bash
+uv venv && source .venv/bin/activate
+uv pip install -r requirements.txt
+./run_pipeline.sh          # or run src/data/01–06 top to bottom in Jupyter / VS Code
+```
+Settings (study airports, months, IATA→FAA airport codes, wind limits, label thresholds) are in `src/config.ipynb`. After the pipeline, `src/eda/00_dataset_overview.ipynb` prints the per-airport summary (flights, modeled hours, runway ends, positive rates).
 
-Data that has to be added by hand: put the NASR 28-day subscription `APT_BASE.csv`, `APT_RWY.csv` and `APT_RWY_END.csv` in `data/raw/nasr/`.
+Data that has to be added by hand: put the NASR 28-day subscription `APT_BASE.csv`, `APT_RWY.csv` and `APT_RWY_END.csv` in `data/raw/nasr/`. They're in the "Airports and Other Landing Facilities (APT)" CSV zip on any cycle page of the [FAA NASR subscription](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/). The EWR build used the 2026-10-29 cycle.
+
+Download size: BTS is about 27 MB per month (~1.2 GB for 45 months; kept as ~0.7 GB of parquet). Each GHCNh station file is a full station history of several hundred MB (Newark's is 824 MB).
 
 ## Output columns
 Full column reference: [reports/dataset.md](reports/dataset.md).
