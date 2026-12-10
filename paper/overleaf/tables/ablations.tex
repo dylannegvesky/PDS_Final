@@ -1,0 +1,30 @@
+\begin{table}[H]
+  \caption{Ablations: \% change in XGBoost's PR-AUC relative to the full model on the
+  Jan--Sep 2026 test period, retrained with the same tuned settings. w/o removes
+  current operations, weather, runway-wind, or both; + forecast adds the
+  observed weather at the target hour. Negative values mean the group helps.}
+  \label{tab:ablations}
+  \footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{EWR} & \multicolumn{3}{c}{ORD} & \multicolumn{3}{c}{SFO} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+    Variant & t+1 & t+3 & t+6 & t+1 & t+3 & t+6 & t+1 & t+3 & t+6 \\
+    \midrule
+    \multicolumn{10}{l}{\emph{All active hours}} \\
+    w/o ops & -13.6 & -13.5 & -15.9 & -16.7 & -18.6 & -18.9 & -6.2 & -7.2 & -7.0 \\
+    w/o weather & -0.1 & -0.8 & -3.5 & -0.2 & -0.4 & -2.0 & +0.7 & +1.4 & -0.8 \\
+    w/o runway & +0.1 & +0.2 & -1.3 & -0.2 & -0.3 & +0.7 & +0.1 & -0.1 & +0.5 \\
+    w/o both & 0.0 & -1.1 & -3.4 & -0.3 & -0.5 & -1.4 & +0.6 & +0.4 & -2.3 \\
+    + forecast & 0.0 & 0.0 & +0.6 & -0.1 & +0.9 & +3.4 & 0.0 & -0.1 & -0.6 \\
+    \addlinespace[4pt]
+    \multicolumn{10}{l}{\emph{New disruptions}} \\
+    w/o ops & -27.2 & -12.7 & -14.4 & -33.0 & -30.5 & -22.1 & -19.0 & -10.4 & -10.9 \\
+    w/o weather & -2.2 & -3.9 & -12.5 & -5.2 & -3.0 & -7.4 & +6.2 & +2.7 & -1.7 \\
+    w/o runway & -1.3 & +2.5 & -1.1 & -2.2 & -1.9 & +0.4 & +1.2 & +0.5 & +0.5 \\
+    w/o both & -4.5 & -4.9 & -11.4 & -4.7 & -5.5 & -2.9 & +5.1 & +2.5 & -1.3 \\
+    + forecast & +0.8 & +4.4 & +3.7 & +0.5 & +12.6 & +15.4 & +0.8 & +1.0 & -1.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

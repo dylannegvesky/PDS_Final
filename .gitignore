@@ -7,4 +7,23 @@ __pycache__/
 air-traffic-by-the-numbers-FY2024.pdf
 AIRcap_final_presentation.pptx
 final_pres.pdf
-ProjDSProposal.pptx
+
+# Paper: track only what goes to Overleaf (main.tex, references.bib, acmart.cls,
+# ACM-Reference-Format.bst, figures/, tables/) and the script that builds the
+# figures and tables (paper/scripts/make_eval_floats.py).
+paper/Final Report Guidance 2026.pdf
+paper/Final Report Template_ACM Double Column/
+paper/scripts/*_preview.png
+paper/overleaf/figures/.gitkeep
+# LaTeX build output
+paper/overleaf/*.aux
+paper/overleaf/*.bbl
+paper/overleaf/*.blg
+paper/overleaf/*.fdb_latexmk
+paper/overleaf/*.fls
+paper/overleaf/*.log
+paper/overleaf/*.out
+paper/overleaf/*.synctex.gz
+paper/overleaf/*.cut
+paper/overleaf/main.pdf
+

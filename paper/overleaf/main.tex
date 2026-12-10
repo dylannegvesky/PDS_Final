@@ -1,0 +1,855 @@
+%% Final report -- IDC4290/CIS5930 Projects in Data Science, Fall 2026
+%% Guidance: "Final Report Guidance 2026" (Guang Wang).
+%%
+%% FORMAT
+%%  - ACM sigconf two-column template (acmart). Do not change margins, fonts,
+%%    or spacing; keep numbered sections.
+%%  - Group project: at least 10 pages of content in this template.
+%%    References and appendices do not count. Padding (oversized figures,
+%%    repeated text) counts against you.
+%%  - Deliverables: this PDF + public GitHub repo with a README that reproduces
+%%    the code, tables, and figures. Due Dec. 10, 2026; one submission per team.
+%%
+%% GRADING (20 points)
+%%  2  Follows guideline and format (template, length, structure)
+%%  3  Novel solution (or novel problem)
+%%  2  Comprehensive data and sound use of the data
+%%  2  Insights from data analysis that shape the design
+%%  4  Comprehensive evaluation: metrics, baselines, ablation, sensitivity
+%%  4  Convincing results and fair comparison with baselines
+%%  2  Writing quality: structure, figures, clarity
+%%  1  Reproducibility: code repository and README
+%%
+%% WRITING RULES
+%%  - Every claim carries a number or a citation. Define each acronym at first
+%%    use; one term per concept; identical symbols in every section.
+%%  - Own words; cite every paper, dataset, and code base used (plagiarism is
+%%    checked). AI tools allowed, but we are responsible for every sentence.
+%%  - Describe the final method, not a diary ("first we tried ...").
+%%  - Proofread: spell-check, consistent symbols, complete references.
+%%
+%% FIGURES AND TABLES
+%%  - Every one referenced in the text, with a self-contained caption: what,
+%%    dataset, metric, how to read it (a finding, not just a topic --
+%%    not "Figure 5: Results.").
+%%  - Vector graphics (PDF/SVG) for plots, readable font sizes.
+%%  - Same color for the same thing from the framework figure to the ablation
+%%    chart; our method is the colored series, baselines gray.
+%%  - Tables: units, up/down arrow next to each metric, best in bold; wide
+%%    tables span both columns (table*). Use \midrule only between header
+%%    and data rows.
+%%  - Every figure needs a \Description{} (alt text) under its caption.
+%%  - No screenshots of notebooks, terminals, or spreadsheets.
+
+\documentclass[sigconf]{acmart}
+
+%% [H] placement for the appendix table, so it appears under its heading.
+\usepackage{float}
+
+%% Class project, not an ACM publication: no copyright block or ACM reference
+%% box; the page headers show the course instead of a conference.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[Projects in Data Science]{IDC4290/CIS5930 Projects in Data Science}{Fall 2026}{Tallahassee, FL}
+\acmBooktitle{}
+\acmDOI{}
+\acmISBN{}
+
+\begin{document}
+
+%% ===========================================================================
+%% TITLE & ABSTRACT (~0.3 page)
+%% Title: short name + technique for problem -- same as the talk.
+%% If the title is long, add a short version for the page headers:
+%% \title[short]{full}
+\title[AIRcap]{AIRcap: Predicting Hourly Airport Over-Capacity from Weather Data}
+
+\author{Victor Liu}
+\email{jl26x@fsu.edu}
+\affiliation{%
+  \institution{Florida State University}
+  \city{Tallahassee}
+  \state{Florida}
+  \country{USA}}
+
+\author{Luca Santilli}
+\email{LDS23@fsu.edu}
+\affiliation{%
+  \institution{Florida State University}
+  \city{Tallahassee}
+  \state{Florida}
+  \country{USA}}
+
+\author{Dylan Negvesky}
+\email{dpn23@fsu.edu}
+\affiliation{%
+  \institution{Florida State University}
+  \city{Tallahassee}
+  \state{Florida}
+  \country{USA}}
+
+\renewcommand{\shortauthors}{Liu et al.}
+
+%% Abstract: 150--250 words, five sentences:
+%%  1. Problem  2. Gap  3. Key idea  4. Method  5. Result with numbers.
+%% No citations, no undefined acronyms.
+\begin{abstract}
+  Abstract here
+\end{abstract}
+
+%% Keywords: comma-separated. Uncomment and fill in.
+% \keywords{}
+
+\maketitle
+
+%% ===========================================================================
+%% INTRODUCTION (~1.5 pages)
+%% Six paragraphs: five beats + contributions. One paragraph per beat,
+%% 4--6 sentences each. If a reader can answer the five questions after
+%% page 1, the introduction works.
+%%
+%%  P  Problem: the application, and the problem in one plain sentence.
+%%  S  State of the art: the lines of work and where each stops.
+%%  O  Opportunity: the one insight nobody has exploited --
+%%     "they treat X as ...; we treat it as ...".
+%%  C  Challenges C1, C2, C3: problem challenges come from the data,
+%%     technical ones from the tools.
+%%  M  Method: "To address C1, we ..." -- each component answers one
+%%     challenge.
+%%  Contributions: three bullets -- conceptually, technically, experimentally.
+%%
+%% The public GitHub repo must be linked in a footnote on page 1, e.g.
+%% \footnote{\url{https://github.com/dylannegvesky/PDS_Final}}
+\section{Introduction}
+
+%% ===========================================================================
+%% RELATED WORK (~1 page)
+%%  - Two or three \subsection{}s = the lines of work from the
+%%    state-of-the-art slide, grouped by idea (not a list of citations).
+%%  - Each subsection: what they do -> the key aspect they miss -> why it
+%%    matters for our problem. Precise, not dismissive.
+%%  - Close with one gap paragraph: "None of these ..." -- it hands over to
+%%    our method.
+%%  - 15--30 references, peer-reviewed, recent plus the classics. Cite the
+%%    published version; BibTeX from Google Scholar, ACM DL, or DBLP.
+\section{Related Work}
+
+%% ===========================================================================
+%% PROBLEM FORMULATION (~0.7 page)
+%% Define only what is used later. Each symbol introduced once and reused in
+%% the method. Notation table if more than eight symbols.
+\section{Problem Formulation}
+
+%% Background a reader needs (about half a page).
+\subsection{Preliminaries}
+
+%% Numbered definitions: \begin{definition}[Name] ... \end{definition}
+\subsection{Definitions}
+
+%% In a box: Given <inputs>, find <output>, such that <objective>.
+%% e.g. \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{...}}
+\subsection{Problem Statement}
+
+%% ===========================================================================
+%% DATA AND ANALYSIS (~1 page)
+%% Where challenges C1--C3 come from.
+\section{Data and Analysis}
+\label{sec:data}
+
+%% Source, period, size, coverage, split -- summarized in one statistics
+%% table. Cite each source: \cite{bts_ontime,noaa_ghcnh,faa_nasr}.
+\subsection{Datasets}
+%% Table generated by paper/scripts/make_eval_floats.py from the committed
+%% reports/results/dataset_summary/slide3_table.csv. Cited in Evaluation.
+\input{tables/data_stats}
+
+\subsection{Preprocessing}
+
+%% 2--3 figures that reveal a property of the data: distribution, sparsity,
+%% periodicity, imbalance. Every figure ends with a design implication:
+%% observation -> design choice.
+\subsection{Analysis}
+
+%% License, anonymization, what we may not release.
+\subsection{Data Ethics}
+
+%% ===========================================================================
+%% METHODOLOGY (~2.5 pages)
+\section{Methodology}
+
+%% Framework figure (figure*): inputs -> components -> outputs, color-coded.
+%% Same color per component from the framework figure to the ablation table.
+\subsection{Overview}
+
+%% One \subsection{} per component, each opening with the challenge it
+%% answers: "To address C1, ...". Map C1--C3 to components one-to-one.
+%%  - Equations numbered, every symbol defined before use; derivations go to
+%%    the appendix.
+%%  - Algorithm box for training and inference; one paragraph on complexity.
+
+%% ===========================================================================
+%% EVALUATION (~2.7 pages)
+%% Each RQ: one table or figure + one paragraph of explanation.
+%%
+%% LENGTH BUDGET when the bullets become prose: ~1,400--1,600 words of text
+%% plus ~1 page of floats (main table* ~0.3 page; lift, ablation and transfer
+%% figures ~0.2 page each). Rough split: Setup ~0.7 page, RQ1 ~0.45 page +
+%% table, RQ2 ~0.3, RQ3 ~0.4, RQ4 ~0.25, RQ5 ~0.2. Each bullet ~1--2 sentences.
+
+%%
+%% SOURCE OF EVERY NUMBER: the committed 2026 test run (git HEAD, Luca's run),
+%% reports/results/test/*.csv and the outputs of src/modeling/01_models.ipynb.
+%% A rerun on Dylan's machine (xgboost 3.4.1, unpinned versions) reproduced
+%% the data and every baseline exactly, but XGBoost's tuning picked different
+%% settings and its PR-AUC moved by up to ~7% in single cells. Do not mix the
+%% two runs. Consider a reproducibility sentence in Limitations.
+%%
+%% NOT AVAILABLE in the repo, so not reported: mean +/- std over several
+%% seeds, hyperparameter sensitivity sweeps, timing/memory, a case study.
+%% Also ignore what src/modeling/README.md lists but the notebook does not
+%% run (Brier score, "- delay means" and "- derived" ablations, ADD_DERIVED),
+%% and reports/results/val/*, which comes from an older notebook version.
+\section{Evaluation}
+
+We evaluate our approach on the held-out 2026 test period and ask five
+research questions of the period. \textbf{RQ1}: How does our model compare with
+baselines at all active hours? \textbf{RQ2}: Can the model anticipate new
+disruptions, that is, over-capacity hours that immdiately follow under-capacity ones? 
+\textbf{RQ3}: How much does each group of features contribute to the model's predictive abilities, and how much would a perfect
+weather forecast (i.e. using the observed weather at t+1, t+3, and t+6 as input features) add?
+\textbf{RQ4}: Does a model trained at one airport generalize to another? 
+\textbf{RQ5}: Which features does the model rely on most?
+
+%% Research questions -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item Frame the section with five research questions:
+%     \textbf{RQ1} how does our model compare with the baselines on all active
+%     hours; \textbf{RQ2} can the model predict new disruptions (not over-capacity to over-capacity); 
+%     \textbf{RQ3} how much does each group of features contribute to model's predictive ability, and how much
+%     would a perfect weather forecast (weather at t+1, t+3, and t+6 as input) add; 
+%     \textbf{RQ4} does a model trained at one airport generalize to another; \textbf{RQ5} what features are most important.
+% \end{itemize}
+
+\subsection{Experimental Setup}
+
+\paragraph{Datasets}
+We use the three hourly airport datasets described in Section~\ref{sec:data} (EWR, ORD
+and SFO), where each row represents one airport-hour; Table~\ref{tab:data}
+summarizes their flights, modeled hours, runway ends and
+over-capacity rates. We model and score only \emph{active} hours, defined as those with
+flights scheduled at the target hour. Overnight hours without any scheduled
+traffic are almost always labeled as normal, and keeping them would inflate
+every model's score, thus they are removed. For each airport we predict over-capacity at three
+horizons (t+1, t+3 and t+6 hours), which gives nine binary classification
+tasks, each with its own independently trained model.
+
+The data is split temporally, without shuffling. Models are trained on
+2023--2025 and tested on the first 9 months (January--September) of 2026, which was scored once,
+after all modeling decisions were final. Every modeling choice, including XGBoost's
+hyperparameters, its number of boosting rounds, and each model's decision
+threshold, is made by training on 2023--2024 and validating on 2025, so the
+test period never influences a choice. The test sets contain 5,991--5,993
+hours at EWR, 5,768--5,771 at ORD and 5,662--5,665 at SFO; the small ranges
+arise because the set of active hours at each airport depends on the horizon. The test period
+is also harder than the training period at two of the three airports: the
+over-capacity rate lowers from 17.1\% to 15.2\% at EWR, but increases from 11.7\% to
+21.6\% at ORD and from 14.6\% to 34.9\% at SFO. This shift will impact our cross-airport analyses (RQ1).
+
+We implement several assertions to prevent information leakage into the feature set. 
+Diagnostic, metadata, and label columns are never used as features, which the code enforces with a Python \texttt{assert}.
+We also drop two derived mean-delay features (mean arrival and
+departure delay), because they are aggregated by scheduled hour from each
+flight's final delay and therefore contain information that should be known
+at the end of hour t; removing them changed 2025 validation PR-AUC by only
+0--1\%, so they proved to be largely insignificant. The observed future weather columns are used only in the
+perfect-forecast ablation (RQ3). For time horizon t+6, the models use 91 features in five
+groups: 35 describing current operations (delays, backlog, cancellations,
+taxi times, and the current over-capacity state), 29 weather, 12
+upcoming-schedule, 9 runway-wind and 6 calendar features. The t+1 and t+3
+models do not include the schedule features for later horizons and so use slightly
+fewer in the calendar section. Any missing values in our dataset are left untouched for XGBoost, which handles them
+natively, while the logistic regression and random forest models use median-feature-value imputation.
+
+%% Datasets -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item Three airports, EWR, ORD and SFO, one row per airport-hour; reference (not using backslash reference in LaTeX) to
+%     the statistics table in the Data section (flights, modeled hours, runway
+%     ends, over-capacity rate).
+%   \item Only \emph{active} hours are modeled and scored: hours with flights
+%     scheduled at the target hour (\texttt{meta\_active}, \texttt{\_h3},
+%     \texttt{\_h6}). Overnight hours are, more often than not, ``fine''; we remove
+%     such hours as to not inflate the scores of our models during evaluation.
+%   \item Nine binary classification tasks: one per airport and time horizon (t+1, t+3, t+6) combination;
+%     each task is given its own individual model and trained accordingly.
+%   \item Temporally split data, no shuffling used: train on 2023--2025, test on
+%     Jan--Sep 2026. The test year is not used for validation, but rather one test run after
+%     all training was complete.
+%   \item All choices (XGBoost settings, decision thresholds, number of trees)
+%     are made by training on 2023--2024 and validating on 2025, so the test
+%     year never influences a choice.
+%   \item Test set sizes vary over the 3 airports with 5,991--5,993 hours at EWR, 5,768--5,771 at ORD,
+%     5,662--5,665 at SFO (the range for each denotes the variance with different horizons as the target).
+%   \item Distribution shift between train and test: over-capacity rate
+%     17.1\% $\rightarrow$ 15.2\% at EWR, 11.7\% $\rightarrow$ 21.6\% at ORD,
+%     14.6\% $\rightarrow$ 34.9\% at SFO. 2026 was a much more disrupted year at
+%     ORD and SFO, which makes the test much harder and makes an impact on our analyses
+%     (RQ1).
+%   \item Certain columns serve as leakage controls: \texttt{diag\_}, \texttt{meta\_} and
+%     \texttt{label\_} are never features (enforced by an assertion in
+%     the code); there are two delay-mean features (\texttt{arr/dep\_delay\_mean})
+%     that are dropped because they are grouped by scheduled hour and use each
+%     flight's final delay, essentially a leakage feature. Dropping them changed 2025 validation PR-AUC by only
+%     0--1\%. The use of the observed future weather columns is limited to the ``perfect forecast'' ablation.
+%   \item Feature groups (counts at t+6, 91 features in total): current
+%     operations 35 (delays, backlog, cancellations, taxi times, current
+%     over-capacity state), weather 29, upcoming schedule 12, runway-wind 9,
+%     calendar 6. Shorter horizons drop the \_h3/\_h6 schedule features, slightly 
+%     lowering the total number of features in those models.
+%   \item Missing values are left as NaN for the XGBoost model, while the linear and random
+%     forest models use median-value feature imputation.
+% \end{itemize}
+
+\paragraph{Baselines}
+We compare against four baselines, all trained and scored on the same rows,
+split, and evaluation protocol as our model. \emph{Persistence} predicts that
+hour t+H will look like hour t, using hour t's over-capacity flag; it is
+the natural ``change nothing'' forecast, and it is strong because disruptions
+come in streaks (Section~\ref{sec:data}). \emph{Schedule LR} is a logistic regression
+model trained only on schedule and calendar features, which tests whether demand
+alone, without weather or current operations, can predict over-capacity.
+\emph{Full LR} is a logistic regression on all features (median imputation
+for missing values, standardization, $C=0.5$); it sees the same
+features as our model but is linear, which isolates the effect of
+nonlinearity on predictive performance. \emph{Random forest}~\cite{breiman2001random}
+uses all features with 400 trees and a minimum leaf size of 10, and serves as
+a strong nonlinear ensemble baseline.
+
+%% Baselines -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item \textbf{Persistence}: predict that hour t+H looks like hour t (uses
+%     the current over-capacity flag). It is the natural ``do nothing'' forecast
+%     and is strong because disruptions come in streaks (Data section).
+%   \item \textbf{Schedule LR}: logistic regression trained on schedule and calendar
+%     features only. Tests whether demand alone, without weather or current
+%     operations, can predict over-capacity.
+%   \item \textbf{Full LR}: logistic regression on all features (median
+%     imputation with missing-value indicators, standardization, $C{=}0.5$).
+%     Same information as our model but linear, so we can isolate the 
+%     effect of nonlinearity on predictive performance.
+%   \item \textbf{Random forest}: all features, 400 trees, minimum leaf size 10.
+%     A strong non-linear ensemble baseline.
+%   \item All models use the same rows, split, features (except Schedule LR)
+%     and scoring. Tie each baseline to the line of work it represents in
+%     Related Work and cite it.
+% \end{itemize}
+
+\paragraph{Our model}
+Our model is an XGBoost~\cite{chen2016xgboost} classifier, trained separately for each
+airport and prediction horizon with the histogram tree method, a learning rate of 0.05,
+and row and column subsampling of 0.8. We tune its parameters on the 2025 validation year
+over tree depth $\{3,5\}$ and minimum child weight $\{1,10\}$, with early
+stopping on validation PR-AUC and a patience of 100 rounds. Because the final
+model is retrained on one more year of data, its number of trees is set to
+1.15 times the best validation iteration to try and compensate for that. The selected settings (depth /
+minimum child weight / trees) for t+1, t+3, and t+6 are 5/1/106, 5/1/121 and 5/1/63 at EWR;
+3/1/149, 3/10/212 and 5/10/60 at ORD; and 3/1/494, 3/10/564 and 3/10/370 at
+SFO. SFO favors many shallow trees, EWR fewer and deeper ones, and ORD falls somewhere in between.
+
+%% Our model -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item XGBoost, one model per airport and time horizon: histogram tree method,
+%     learning rate 0.05, row and column subsampling 0.8.
+%   \item Tuned on the 2025 validation year: tree depth $\in\{3,5\}$ $\times$
+%     minimum child weight $\in\{1,10\}$, early stopping on validation PR-AUC
+%     (patience = 100); the final number of trees is the best iteration
+%     $\times\,1.15$ to account for the extra training year.
+%   \item Selected settings (depth / min.\ child weight / trees): EWR t+1
+%     5/1/106, t+3 5/1/121, t+6 5/1/63; ORD t+1 3/1/149, t+3 3/10/212, t+6
+%     5/10/60; SFO t+1 3/1/494, t+3 3/10/564, t+6 3/10/370. SFO prefers many
+%     shallow trees while EWR prefers a few deep trees (ORD lands somewhere in the middle).
+% \end{itemize}
+
+\paragraph{Metrics}
+Over-capacity hours make up only about 15--35\% of test hours, so accuracy
+would be a misleading metric. Our primary metric is the area under the
+precision--recall curve (PR-AUC, $\uparrow$)~\cite{davis2006relationship,saito2015precision},
+computed as average precision,
+\begin{equation}
+  \mathrm{AP} = \sum_{n} (R_n - R_{n-1})\, P_n ,
+\end{equation}
+where $P_n$ and $R_n$ are the precision and recall at the $n$-th decision
+threshold. Because base rates differ across airports, we also report
+\emph{lift}, PR-AUC divided by the base rate ($\uparrow$), which measures
+performance relative to random guessing (lift $=1$). Its maximum is the
+inverse of the base rate: 6.6 at EWR, 4.6 at ORD and 2.9 at SFO in the test
+period. As secondary metrics we report ROC-AUC ($\uparrow$) and F1
+($\uparrow$). F1 uses the threshold that maximized F1 on the validation year,
+so it reflects a threshold that could be fixed before deployment. For XGBoost
+we give 95\% confidence intervals on our lift metric from a bootstrap with 300 resamples
+of whole days, since hours within a day are correlated. Every metric is
+computed on two subsets: all active hours, and \emph{new disruptions}, the
+hours in which the airport is operating normally at t but over-capacity at the target horizon(RQ2).
+
+%% Metrics -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item \textbf{PR-AUC} (average precision, $\uparrow$) is the primary metric
+%     because positives are rare (roughly 15--35\% of test hours); accuracy would be
+%     a misleading metric. Give the formula or cite it.
+%   \item \textbf{Lift} $=$ PR-AUC $/$ base rate ($\uparrow$): performance relative to random guessing. 
+%     Used to compare airports with different base
+%     rates. Note its ceiling is $1/\text{base rate}$: 6.6 at EWR, 4.6 at ORD,
+%     2.9 at SFO on the test year.
+%   \item \textbf{ROC-AUC} ($\uparrow$) and \textbf{F1} ($\uparrow$) as
+%     secondary metrics. F1 uses the threshold that maximized F1 on the
+%     validation year, so it reflects a realistic deployed threshold.
+%   \item \textbf{95\% confidence intervals} for XGBoost's lift from a
+%     bootstrap that resamples whole days (300 resamples), since hours within a
+%     day are correlated.
+%   \item Every metric is computed on two subsets: \emph{all active hours}, and
+%     \emph{new disruptions}, hours where the airport is fine at t (RQ2).
+% \end{itemize}
+
+\paragraph{Implementation details}
+All models are implemented in Python with scikit-learn~\cite{pedregosa2011scikit}
+and the XGBoost library, with random seed 0 for every model and for the
+bootstrap. Experiments ran on the CPU of a machine with an AMD Ryzen 7 7800X3D
+and an NVIDIA RTX 5080, without GPU acceleration; the full modeling notebook,
+covering all nine tasks, the ablations and the transfer experiments, takes
+about 8--20 minutes depending on the hardware. Each reported number comes from a single training run,
+so differences of about 1\% or less should not be read as meaningful (RQ1).
+
+%% Implementation details -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item Python with scikit-learn (LR, random forest, metrics) and XGBoost;
+%     random seed 0 for all models and the bootstrap.
+%   \item Each number comes from a single training run, so differences 
+%     below or around 1\% should not be read as meaningful (see RQ1).
+%   \item The modeling notebook runs in about 10--20 minutes for all nine tasks.
+%   \item Hardware: Nvidia RTX 5080, AMD 7800x3D, no hardware acceleration
+%   \item Point to the GitHub repo: \texttt{src/modeling/01\_models.ipynb}
+%     produces every table and figure in this section.
+% \end{itemize}
+
+\subsection{Overall Comparison (RQ1)}
+%% Table and figure generated by paper/scripts/make_eval_floats.py from the
+%% committed reports/results/test/main_results.csv (rerun it if results change).
+\input{tables/main_results}
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=\textwidth]{figures/lift_vs_horizon}
+  \caption{XGBoost lift (PR-AUC divided by the base rate, $\uparrow$) versus prediction
+  horizon on the Jan--Sep 2026 test period. Left: all active hours, with persistence
+  (dashed) for comparison. Right: new disruptions, hours in which the airport is
+  operating normally at t, where persistence has lift = 1.0. Shaded bands
+  are 95\% confidence intervals from a bootstrap over days.}
+  \label{fig:lift}
+\end{figure*}
+
+XGBoost achieves the highest PR-AUC in 7 of the 9 airport--horizon tasks and
+the second highest in the remaining two (Table~\ref{tab:main}). On all active
+hours its PR-AUC is 0.872, 0.765 and 0.633 at EWR; 0.903, 0.820 and 0.685 at
+ORD; and 0.891, 0.798 and 0.740 at SFO, for t+1, t+3 and t+6. Its margin over
+the best baseline is small (0.0--1.0\%) in the tasks it wins. It
+loses at ORD t+6, where random forest reaches 0.688 versus 0.685
+($-0.4\%$), and at SFO t+6, where full LR reaches 0.750 versus 0.740
+($-1.3\%$); at SFO t+3 the two tie at 0.798. The strongest baseline is random
+forest at every EWR horizon and at ORD t+3 and t+6, and full LR at ORD t+1 and
+at every SFO horizon.
+
+The large differences are between the models that use all feature
+groups and the simpler baselines, not among the full-feature models.
+XGBoost's PR-AUC is 50\% higher than persistence at EWR t+1 (0.872 vs.\
+0.581), 129\% higher at EWR t+6 (0.633 vs.\ 0.276), and 74\% higher at both
+ORD and SFO t+6. Persistence's lift falls from 3.83 to 1.82 at EWR, from 3.14
+to 1.82 at ORD and from 1.86 to 1.22 at SFO as the horizon grows, because
+streaks of over-capacity hours end. Schedule LR is far behind at every
+airport (e.g., 0.703 at EWR t+1), so scheduled demand alone does not predict
+over-capacity without current operations and weather. The advantage of the
+nonlinear models over the linear one grows with the horizon at EWR, from
+0.872 versus 0.852 at t+1 to 0.633 versus 0.568 at t+6 (+11\%), and reaches
++6\% at ORD t+6 (0.685 vs.\ 0.649). We attribute this mainly to
+feature interactions that a linear model cannot represent.
+
+XGBoost's lift stays well above 1 and declines smoothly with the horizon
+(Figure~\ref{fig:lift}, left): from 5.75 (95\% CI 4.97--6.77) at
+t+1 to 4.18 (3.71--4.69) at t+6 at EWR, from 4.19 (3.66--4.82) to 3.17
+(2.89--3.56) at ORD, and from 2.56 (2.36--2.76) to 2.12 (1.97--2.28) at SFO.
+SFO's lower lift mostly reflects its lower ceiling rather than only harder
+prediction: with a 35\% test base rate, the maximum possible lift is 2.9. The
+secondary metrics agree. XGBoost's ROC-AUC is 0.957, 0.957 and 0.936 at t+1
+for EWR, ORD and SFO, and 0.854--0.863 at t+6, and it has the best F1 in 5 of
+the 9 tasks. The exception is SFO at t+3 and t+6, where full LR's F1 is
+distinctly higher (0.737 and 0.716 vs.\ 0.671 and 0.602), likely because a
+decision threshold chosen on the 2025 validation year transfers poorly to
+SFO's much higher 2026 base rate.
+
+Because every result comes from a single random seed and XGBoost's margins
+over the best baseline are at most about 1\%, we do not claim that it is
+significantly better than random forest or full LR. A more reasonable conclusion
+is that models using all feature groups clearly outperform persistence and
+schedule-only prediction, and that XGBoost is the most consistent among them.
+
+%% Overall Comparison -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item Finding: XGBoost has the best PR-AUC in 7 of the 9 airport/horizon
+%     tasks and is second in the other 2; however, its margin over the best baseline
+%     in its best-performing cases is small ranging from +0.0\% to +1.0\%.
+%   \item XGBoost PR-AUC (all active hours): EWR 0.872 / 0.765 / 0.633,
+%     ORD 0.903 / 0.820 / 0.685, SFO 0.891 / 0.798 / 0.740 at t+1 / t+3 / t+6.
+%   \item Losses: random forest wins at ORD t+6 (0.688 vs.\ 0.685, $-0.4\%$);
+%     full LR wins at SFO t+6 (0.750 vs.\ 0.740, $-1.3\%$) and ties at SFO t+3
+%     (0.798).
+%   \item The best baseline is random forest at every EWR horizon and at ORD
+%     t+3/t+6, and full LR at ORD t+1 and every SFO horizon. So the large gap is between the 
+%     tree/full-feature models and the simple baselines, not between XGBoost and random forest.
+%   \item Gap over the linear model grows with increase in prediction horizon at EWR: 0.872 vs.\ 0.852
+%     at t+1 but 0.633 vs.\ 0.568 at t+6 (+11\%); at ORD t+6 0.685 vs.\ 0.649
+%     (+6\%). Explain via threshold effects that a linear model cannot represent.
+%   \item Versus persistence: +50\% PR-AUC at EWR t+1 (0.872 vs.\ 0.581),
+%     +129\% at EWR t+6 (0.633 vs.\ 0.276), +74\% at ORD t+6 and SFO t+6.
+%     Persistence lift decays from 3.83 to 1.82 at EWR (3.14$\rightarrow$1.82
+%     ORD, 1.86$\rightarrow$1.22 SFO) as streaks of over-capacity hours end.
+%   \item Schedule LR is far behind everywhere (e.g.\ EWR t+1 0.703): demand
+%     alone does not predict over-capacity; current operations and weather are
+%     needed.
+%   \item XGBoost lift with 95\% CI: EWR 5.75 [4.97, 6.77] at t+1 to 4.18
+%     [3.71, 4.69] at t+6; ORD 4.19 [3.66, 4.82] to 3.17 [2.89, 3.56]; SFO 2.56
+%     [2.36, 2.76] to 2.12 [1.97, 2.28]. All lifts are well above the 1 baseline 
+%     and decline smoothly with increases in horizon.
+%   \item Lower lift at SFO is partly due to its lower ceiling, not only a more challenging prediction:
+%     its test base rate is 35\%, so the maximum possible lift is 2.9.
+%   \item Secondary metrics agree: XGBoost ROC-AUC 0.957 / 0.957 / 0.936 at t+1
+%     (EWR/ORD/SFO), 0.854--0.863 at t+6. F1 is best for XGBoost in 5 of 9
+%     tasks; full LR has clearly higher F1 at SFO t+3/t+6 (0.737 / 0.716 vs.\
+%     0.671 / 0.602), likely because the validation-year learned parameters transfer
+%     poorly to SFO's 2026 base rate.
+%   \item Because results come from one random seed and margins over random forest are
+%     $\leq$1\%, we do not claim XGBoost is significantly better than random
+%     forest; a more reasonable claim is that tree ensembles with all feature groups
+%     are clearly best, and XGBoost is the most consistent among those.
+% \end{itemize}
+
+\subsection{New Disruptions (RQ2)}
+%% Uses the bottom block of Table tab:main and the right panel of Figure fig:lift
+%% (both generated by paper/scripts/make_eval_floats.py).
+Because over-capacity hours come in streaks, a model can score well on all
+hours largely by repeating the current state. The harder and more useful
+question is whether it can warn \emph{before} a disruption begins. We
+therefore also score every model on \emph{new disruptions}: test hours in
+which the airport is operating normally at t. This subset contains
+5,099--5,251 hours at EWR, 4,552--4,763 at ORD and 3,712--4,128 at SFO. Its
+base rate rises with the horizon, from 4.8\% to 10.6\% at EWR, 5.9\% to
+13.7\% at ORD and 13.7\% to 28.0\% at SFO between t+1 and t+6, because more
+can change over six hours than over one. Persistence always predicts a normal
+hour on this subset, so its lift is exactly 1 and its F1 is 0; by
+construction, it cannot anticipate a new disruption.
+
+All learned models can (Table~\ref{tab:main}, bottom). XGBoost's lift is
+8.19 (95\% CI 6.82--9.85) at EWR t+1, the highest in our study, and falls to
+4.78 and 3.82 at t+3 and t+6; at ORD it is 5.12, 3.78 and 2.88, and at SFO
+4.07, 2.98 and 2.36 (Figure~\ref{fig:lift}, right). Its PR-AUC, 0.30--0.41
+at EWR and ORD and 0.56--0.67 at SFO, is much lower than on all hours,
+because positives are rarer and there is no ongoing disruption to rely on.
+PR-AUC does not always fall with the horizon (e.g., 0.376 at EWR t+3 versus
+0.405 at t+6) because the base rate rises; lift, which adjusts for the base
+rate, decreases steadily.
+
+No single model dominates this subset. XGBoost has the highest PR-AUC in 3 of
+the 9 tasks (EWR t+1, ORD t+3 and SFO t+1), random forest in 3 (EWR t+3 and
+t+6, ORD t+6) and full LR in 3 (ORD t+1, SFO t+3 and t+6), and in 7 of the 9
+tasks XGBoost is within 5\% of the best baseline. As on all hours, however,
+XGBoost ranks first or second in every task. Full LR is again competitive at
+SFO (0.674 and 0.679 at t+3 and t+6, versus 0.666 and 0.659 for XGBoost),
+consistent with RQ1. Overall, every learned model ranks new disruptions
+better than random, with lifts of 2.2--8.2 for the full-feature models.
+Persistence cannot do this at all, which is the main justification for
+learned models over persistence.
+
+%% New Disruptions -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item Motivation: over-capacity hours come in streaks, so on all hours a
+%     model can score well by simply repeating the current state. The harder,
+%     more useful question to ask is whether it can warn \emph{before} a
+%     disruption starts. Subset: test hours where the airport is fine at t.
+%   \item Subset sizes and base rates: EWR 5,099--5,251 hours, base rate 4.8\%
+%     (t+1) to 10.6\% (t+6); ORD 4,552--4,763, 5.9\% to 13.7\%; SFO
+%     3,712--4,128, 13.7\% to 28.0\%. Base rates naturally rise with horizon because more
+%     can change in 6 hours.
+%   \item Persistence always predicts ``fine'' here, so its lift is exactly 1.0
+%     and its F1 is 0: it cannot possibly predict a new disruption.
+%   \item XGBoost lift on new disruptions: EWR 8.19 [6.82, 9.85] at t+1, 4.78
+%     at t+3, 3.82 at t+6; ORD 5.12, 3.78, 2.88; SFO 4.07, 2.98, 2.36. The
+%     highest lift in the whole study is EWR t+1 new disruptions.
+%   \item XGBoost PR-AUC on new disruptions: EWR 0.397 / 0.376 / 0.405, ORD
+%     0.301 / 0.370 / 0.395, SFO 0.559 / 0.666 / 0.659. PR-AUC is much lower
+%     than on all hours because the positives are rarer and there is no current
+%     disruption to lean on.
+%   \item No single model wins this subset: XGBoost is best in 3 of 9 tasks
+%     (EWR t+1, ORD t+3, SFO t+1), random forest in 3 (EWR t+3/t+6,
+%     ORD t+6), full LR in 3 (ORD t+1, SFO t+3/t+6). Margins between the top
+%     models are mostly within 5\%.
+%   \item Pattern: full LR is competitive at SFO on this subset (0.674 / 0.679
+%     at t+3 / t+6 vs.\ 0.666 / 0.659 for XGBoost), consistent with RQ1.
+%   \item Takeaway: every learned model is several times better than random at
+%     anticipating new disruptions, which persistence cannot do at all; this is
+%     the main test that justifies the learned models over persistence.
+% \end{itemize}
+
+\subsection{Ablation Study (RQ3)}
+%% Figure and appendix table generated by paper/scripts/make_eval_floats.py
+%% from the committed reports/results/test/ablations.csv.
+\begin{figure*}
+  \centering
+  \includegraphics[width=\textwidth]{figures/ablation}
+  \caption{Ablations: change in XGBoost's PR-AUC (\%) relative to the full model on the
+  Jan--Sep 2026 test period, on all active hours (top) and new disruptions (bottom), for
+  each airport and horizon. w/o retrains without a feature group; + perfect forecast
+  adds the observed weather at the target hour. Bars below zero mean the group helps.
+  All values, including removing weather and runway-wind together, are in
+  Table~\ref{tab:ablations}.}
+  \label{fig:ablation}
+\end{figure*}
+
+To measure what each group of features contributes, we retrain XGBoost with
+the same tuned settings after removing one group (current operations,
+weather, runway-wind, or weather and runway-wind together), or after adding
+the observed weather at the target hour t+H as a stand-in for a perfect
+weather forecast. We report the change in PR-AUC relative to the full model
+on both subsets (Figure~\ref{fig:ablation}; all values in
+Table~\ref{tab:ablations} in the appendix).
+
+Current operations are by far the most important group. Removing them lowers
+PR-AUC on all hours by 13.5--15.9\% at EWR, 16.7--18.9\% at ORD and
+6.2--7.2\% at SFO, and on new disruptions by up to 33.0\% (ORD t+1). The
+current state of delays, backlog and cancellations is the strongest signal of
+the coming hours. Weather matters more the further ahead we predict,
+especially on new disruptions: removing it changes new-disruption PR-AUC by
+$-2.2\%$, $-3.9\%$ and $-12.5\%$ at EWR and by $-5.2\%$, $-3.0\%$ and
+$-7.4\%$ at ORD at t+1, t+3 and t+6. On all hours the effect is at most
+3.5\%, because at short horizons the effect of the weather is already visible
+in current operations. Removing weather and runway-wind together costs up to
+3.4\% on all hours and 11.4\% on new disruptions, both at EWR t+6.
+
+SFO is an exception. Removing weather \emph{improves} PR-AUC at t+1 and t+3
+(+0.7\% and +1.4\% on all hours; +6.2\% and +2.7\% on new disruptions) and
+lowers it only at t+6 ($-0.8\%$ and $-1.7\%$). SFO's main weather constraint
+is low cloud, present in 29\% of its over-capacity hours, while
+thunderstorms, which appear in 9--14\% of EWR's and ORD's over-capacity
+hours, occur in under 1\% of SFO's, and snow never does
+(Section~\ref{sec:data}). Low cloud persists for
+hours and its effect is already reflected in current operations, so the
+weather features may add little beyond noise under the 2026 shift. We report
+this as a negative result. Runway-wind features have a small, mixed effect:
+within $\pm$1.3\% on all hours and between $-2.2\%$ and $+2.5\%$ on new
+disruptions. The SFO t+6 model still ranks a runway feature, the number of
+usable runway ends with an instrument landing system, second in importance
+(RQ5), so the information is used but is largely redundant with weather and
+operations.
+
+A perfect forecast helps most at ORD, raising new-disruption PR-AUC by
+12.6\% and 15.4\% at t+3 and t+6 (0.9\% and 3.4\% on all hours), and by
+4.4\% and 3.7\% at EWR. It changes SFO by only $-1.0\%$ to $+1.0\%$ and every
+airport by less than 1\% at t+1. Better weather forecasts would therefore help
+most with anticipating new disruptions several hours ahead at ORD, where
+thunderstorms appear in 14\% of over-capacity hours versus 3\% of all hours.
+These gains are an upper bound, since real forecasts are imperfect.
+
+%% Ablation Study -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item Method: retrain XGBoost with the same tuned settings, removing one
+%     feature group (weather; runway-wind; both; current operations), or adding
+%     the observed future weather at t+H as a stand-in for a perfect forecast.
+%     Report \% change in PR-AUC versus the full model, on both subsets.
+%   \item \textbf{Current operations} are by far the most important group:
+%     removing them costs 13.5--15.9\% PR-AUC at EWR, 16.7--18.9\% at ORD and
+%     6.2--7.2\% at SFO on all hours, and up to 33.0\% (ORD t+1) on new
+%     disruptions. The current state of delays, backlog and cancellations is
+%     the strongest signal of the next hours.
+%   \item \textbf{Weather} matters more the further ahead we predict, especially on
+%     new disruptions: at EWR removing it changes new-disruption PR-AUC by
+%     $-2.2\%$, $-3.9\%$, $-12.5\%$ at t+1/t+3/t+6; at ORD by $-5.2\%$,
+%     $-3.0\%$, $-7.4\%$. On all hours the effect is small ($\leq$3.5\%),
+%     because at short horizons the weather's effect is already affected in
+%     current operations.
+%   \item Exception to explain: at SFO, removing weather \emph{improves}
+%     PR-AUC at t+1/t+3 (+0.7\% / +1.4\% all hours; +6.2\% / +2.7\% new
+%     disruptions) and only hurts at t+6 ($-0.8\%$ / $-1.7\%$). Possible
+%     explanations: SFO's main constraint is already reflected in current operations, 
+%     and weather features may add noise under the 2026 shift. It also could
+%     be a reflection of the relatively temperate climate at SFO. This is a negative result
+%     and should be stated as such.
+%   \item \textbf{Runway-wind} features have a small, mixed effect: within
+%     $\pm$1.3\% on all hours and $-2.2\%$ to $+2.5\%$ on new disruptions. Yet
+%     the SFO t+6 model ranks a runway feature (usable ILS runway ends) as its
+%     second most important feature (RQ5), so it is used but can be
+%     redundant with weather and operations.
+%   \item Removing weather and runway-wind together costs up to 3.4\% at EWR
+%     t+6 (all hours) and 11.4\% on EWR t+6 new disruptions.
+%   \item \textbf{Perfect forecast}: adding the actual future weather helps
+%     most at ORD: +12.6\% and +15.4\% new-disruption PR-AUC at t+3 and t+6
+%     (+0.9\% / +3.4\% on all hours), and +4.4\% / +3.7\% at EWR. It adds
+%     nothing notable at SFO ($-1.0\%$ to $+1.0\%$) and less than 1\% at t+1 anywhere.
+%     Interpretation: better weather forecasts would most help predicting new
+%     disruptions several hours ahead at ORD, where storms and wind drive
+%     disruptions; this is an upper bound, since no real forecasts are as perfect as these are.
+%   \item Not every removal hurts, which the guidance asks us to explain:
+%     tie the small or positive changes to the
+%     single-run noise level (no seeds averaged).
+% \end{itemize}
+
+\subsection{Cross-Airport Transfer (RQ4)}
+%% Figure generated by paper/scripts/make_eval_floats.py from the committed
+%% reports/results/test/transfer.csv.
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{figures/transfer}
+  \caption{Cross-airport transfer: PR-AUC of an XGBoost model trained at one airport (rows)
+  and scored, without retraining, on another airport's Jan--Sep 2026 active hours (columns),
+  as a percentage of that airport's own model. Darker is better; the diagonal is 100 by
+  definition.}
+  \label{fig:transfer}
+\end{figure}
+
+To test whether a model learned at one airport generalizes to another, we
+apply the XGBoost model trained on airport A's 2023--2025 data, without
+retraining, to all active test hours of airport B, and report the resulting
+PR-AUC as a percentage of B's own model (Figure~\ref{fig:transfer}). We run
+this for the shortest and longest horizons, t+1 and t+6.
+
+At t+1, transfer works almost perfectly: every pair keeps 93.7--97.8\% of
+the own-airport PR-AUC. Short-horizon prediction relies mostly on the current
+operational state (RQ3), and the link between current delays, backlog and
+cancellations and the next hour seems to be similar at all three airports. At
+t+6, transfer degrades and becomes airport-specific, keeping 69.3--96.5\%.
+The best pair is ORD $\rightarrow$ EWR (96.5\%); the worst are
+SFO $\rightarrow$ EWR (69.3\%), ORD $\rightarrow$ SFO (77.2\%) and
+EWR $\rightarrow$ SFO (79.9\%).
+
+SFO is the outlier in both directions: models trained at EWR or ORD lose
+20--23\% of their PR-AUC at SFO, and SFO's own model loses 31\% at EWR. At
+longer horizons the models rely more on weather, schedule and calendar
+features (RQ5), and these relationships differ by airport: thunderstorms and
+snow contribute to EWR's and ORD's over-capacity hours but are almost absent
+at SFO (Section~\ref{sec:data}), and SFO's over-capacity rate more than
+doubled in the test period. The same pipeline and features therefore apply at
+every airport, but models for longer horizons should be trained per airport,
+which supports our design of one model per airport and horizon.
+
+%% Cross-Airport Transfer -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item Method: apply the XGBoost model trained at airport A (2023--2025) to
+%     airport B's 2026 test hours, all active hours, with no retraining. Report
+%     the transferred PR-AUC as a \% of B's own model.
+%   \item At t+1, transfer works almost perfectly: 93.7--97.8\% of own-airport
+%     PR-AUC is kept for every pair. Short-horizon prediction relies on the
+%     current operational state, which behaves similarly at all airports.
+%   \item At t+6, transfer degrades and becomes airport-specific: 69.3--96.5\%
+%     kept. Best pair ORD $\rightarrow$ EWR (96.5\%); worst SFO $\rightarrow$
+%     EWR (69.3\%), then ORD $\rightarrow$ SFO (77.2\%) and EWR $\rightarrow$
+%     SFO (79.9\%).
+%   \item SFO is the outlier in both directions: models trained elsewhere lose
+%     20--23\% at SFO, and SFO's model loses 31\% at EWR. Link to the Data
+%     section: SFO's disruptions have different causes (e.g.\ low ceilings and
+%     planned rate cuts) than EWR/ORD.
+%   \item Takeaway: one approach transfers, but longer-horizon models must be
+%     trained per airport, which supports our design of one model per airport. 
+%     This aligns with the effectiveness of weather-based features, and it makes
+%     sense that a model trained on one climate may not transfer to another.
+% \end{itemize}
+
+\subsection{Feature Importance (RQ5)}
+%% Figure generated by paper/scripts/make_eval_floats.py from the committed
+%% reports/results/test/feature_importance.csv (gain summed by group, normalized
+%% to 100% per model).
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{figures/importance}
+  \caption{Share of XGBoost's gain importance by feature group for each airport and
+  horizon, normalized to 100\% per model.}
+  \label{fig:importance}
+\end{figure}
+
+To see what the model relies on, we sum XGBoost's gain importance by feature
+group and normalize it within each model (Figure~\ref{fig:importance}). This
+complements the ablations: importance shows what the model uses, while the
+ablations show what it cannot do without.
+
+Current operations dominate at t+1, with 80--87\% of the gain, and their
+share falls with the horizon to 52--63\% at t+6. The share of weather rises 
+with the horizon at every
+airport, from 5.9\% to 16.0\% at EWR, 6.2\% to 19.2\% at ORD and 9.2\% to
+15.0\% at SFO between t+1 and t+6, consistent with the weather ablation.
+Schedule features grow to 8--14\% and calendar features to 8--10\% at t+6.
+Runway-wind features matter most at SFO t+6, with 13.6\% of the gain compared
+with 2.6--3.8\% at EWR and ORD, and the number of usable runway ends with an
+instrument landing system is the second most important feature of that model.
+The single most important feature in every model is the current over-capacity
+flag. It accounts for 63\% of the gain at EWR t+1 but only 8\% at ORD t+6,
+where that gain is spread over recent over-capacity, weather and airspace
+cancellations, departure cancellations, and backlog.
+
+%% Feature Importance -- original bullets, kept for reference:
+% \begin{itemize}
+%   \item Method: XGBoost gain importance, summed by feature group and
+%     normalized per model. Complements the ablations: importance shows what
+%     the model uses; ablations show what it cannot do without.
+%   \item Current operations dominate at t+1 (80--87\% of gain) and fall with
+%     horizon (52--63\% at t+6), matching the persistence decay in RQ1.
+%   \item Weather's share rises with horizon at every airport: EWR 5.9\%
+%     $\rightarrow$ 16.0\%, ORD 6.2\% $\rightarrow$ 19.2\%, SFO 9.2\%
+%     $\rightarrow$ 15.0\% (t+1 $\rightarrow$ t+6), consistent with the weather
+%     ablation.
+%   \item Runway-wind matters most at SFO t+6 (13.6\% of gain vs.\ 2.6--3.8\%
+%     at EWR/ORD); the usable ILS runway-end count is SFO t+6's second most
+%     important feature. Schedule features grow to 8--14\% and calendar to
+%     8--10\% at t+6.
+%   \item Top single feature in every t+1 and t+6 model is the current over-capacity flag
+%     (\texttt{over\_capacity}), with 63\% of gain at EWR t+1 but only 8\% at
+%     ORD t+6, where gain spreads over recent over-capacity, weather/airspace
+%     cancellations, departure cancellations, and backlog.
+% \end{itemize}
+
+%% ===========================================================================
+%% CONCLUSION (~0.3 page)
+%%  - Summary in one sentence: problem + insight, in plain words.
+%%  - Key technical designs, one phrase per component.
+%%  - Key results with numbers ("X% lower ..." beats "significant
+%%    improvement").
+\section{Conclusion}
+
+%% One honest paragraph: what the method cannot do, where it was not tested.
+%% This is graded.
+\subsection{Limitations}
+
+%% Two or three concrete directions -- not "more data and bigger models".
+\subsection{Future Work}
+
+%% ===========================================================================
+%% Acknowledgments: use the acks environment, not a \section.
+\begin{acks}
+\end{acks}
+
+%% Two to three sentences on potential societal risks and broader impacts
+%% (privacy, fairness, safety, misuse) and any benefit/risk trade-off.
+\section*{Ethics and Privacy Statement}
+
+%% Place every pending figure/table before the references start, so no body
+%% float lands inside the reference list.
+\clearpage
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%% ===========================================================================
+%% APPENDIX (does not count toward the page minimum)
+%% Derivations, extra results, longer figure descriptions. Sections are
+%% lettered: \section{Title}
+\appendix
+
+\section{Additional Results}
+%% Generated by paper/scripts/make_eval_floats.py.
+\input{tables/ablations}
+
+\end{document}
