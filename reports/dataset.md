@@ -1,15 +1,15 @@
-# EWR Modeling Dataset
+# Modeling Dataset (EWR, ORD, SFO)
 
-*As of 2026-11-19 · file: `data/processed/EWR_hourly.parquet` · built by `src/data/06_build_dataset.ipynb`*
+*Files: `data/processed/{EWR,ORD,SFO}_hourly.parquet` · built by `src/data/06_build_dataset.ipynb`*
 
 ## Overview
 
-- **One row per hour *t* at Newark (EWR).** There are 32,849 rows from 2023-01-01 to 2026-09-30, with 150 columns.
+- **One file per airport, one row per hour *t*.** Each file has 32,849 rows from 2023-01-01 to 2026-09-30, with 150 columns. The column names and meanings are the same for all three airports.
 - **Input columns describe hour *t* and earlier.** The only exceptions are the airline schedule, which is published in advance, and the clearly separated future-weather columns.
 - **Targets are 1, 3 and 6 hours ahead.** Each says whether the airport is over capacity at t+1, t+3 or t+6.
 - **Split:** training is Jan 2023 – Dec 2025 (26,304 rows) and the held-out test set is Jan – Sep 2026 (6,545 rows).
-- **Model only "active" rows**, i.e. hours with flights scheduled at the target hour. That's 91% of rows. The overnight hours left out are trivially "fine".
-- **Missing values** are left as NaN. Example: average departure delay is blank in hours with no departures, about 18% of rows. Gradient boosting handles these natively; logistic regression needs imputation.
+- **Model only "active" rows**, i.e. hours with flights scheduled at the target hour. That's 87–91% of rows, depending on the airport. The overnight hours left out are trivially "fine".
+- **Missing values** are left as NaN. Example: average departure delay is blank in hours with no departures, 5–18% of active rows, depending on the airport. Gradient boosting handles these natively; logistic regression needs imputation.
 
 ## Column prefixes
 
@@ -22,13 +22,18 @@
 ## Targets
 
 - **Over capacity** = at least 25% of scheduled arrivals delayed 15+ minutes by NAS or weather causes, or at least 3 weather/airspace cancellations.
-- `label_over_capacity_next`: over capacity at t+1. Positive in 16.8% of active hours.
-- `label_over_capacity_h3`: at t+3. Positive in 16.5%.
-- `label_over_capacity_h6`: at t+6. Positive in 16.0%.
+- `label_over_capacity_next`, `label_over_capacity_h3`, `label_over_capacity_h6`: over capacity at t+1, t+3 and t+6.
+- Share of active hours that are positive (the same at all three horizons, to one decimal):
+
+| Airport | Active hours | Positive |
+|---|---|---|
+| EWR | 30,034 | 16.8% |
+| ORD | 29,237 | 13.7% |
+| SFO | 28,580 | 18.6% |
 
 ## Features (`feat_`)
 
-**Weather at Newark, hour t**
+**Weather at the airport's station, hour t**
 - **Wind:** `wind_kt`, `gust_kt`, `wind_max_kt`. Components `wind_u` and `wind_v`. `wind_variable` flags a variable direction.
 - **Visibility and ceiling:** `vis_sm` (capped at 10 sm) and `vis_min_sm` (lowest in the hour). `ceiling_ft` (25,000 means unlimited) and `ceiling_min_ft`.
 - **Flight category:** `flight_cat` (0 VFR, 1 MVFR, 2 IFR, 3 LIFR) and `imc` (instrument conditions, i.e. IFR or worse).
@@ -39,7 +44,7 @@
 - **Lags:** `imc_lag1`, `imc_lag2`, `wind_kt_lag1`, `wind_kt_lag2`.
 
 **Runways and wind, hour t.** A runway end is usable if the crosswind is ≤ 20 kt and the tailwind ≤ 5 kt.
-- `n_usable_ends` (out of 6 at EWR; the total depends on each airport's layout), `frac_usable`.
+- `n_usable_ends` (out of 6 at EWR, 16 at ORD and 8 at SFO), `frac_usable`.
 - `n_usable_physical`: physical runways with a usable end.
 - `n_usable_headings`: usable directions, with parallel runways counted once.
 - `n_usable_ils_ends`: usable ends with an instrument landing system.
@@ -89,7 +94,7 @@ These are observed values, not forecasts, so results that use them are an upper 
 - **Label ingredients at t+1:** `diag_next_nas_wx_share`, `diag_next_cancel_wx_nas`, `diag_next_backlog_growth`, `diag_next_taxi_out_excess`.
 - **Metadata:**
   - `meta_airport`
-  - `meta_hour_utc` (start of hour t, UTC) and `meta_local_time` (New York time)
+  - `meta_hour_utc` (start of hour t, UTC) and `meta_local_time` (the airport's local time)
   - `meta_split` (`train` / `test`)
   - `meta_active`, `meta_active_h3`, `meta_active_h6`: flights scheduled at the target hour
 
@@ -97,5 +102,5 @@ These are observed values, not forecasts, so results that use them are an upper 
 
 - Demand covers only US airlines that report to BTS.
 - Runway features use the current NASR layout, so past closures are missed.
-- Newark is the only weather station.
+- Each airport uses a single weather station, its own.
 - The label is a congestion proxy, not the FAA's official capacity rates.
