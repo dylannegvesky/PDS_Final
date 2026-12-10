@@ -1,6 +1,0 @@
-model,EWR t+1,EWR t+6,ORD t+1,ORD t+6,SFO t+1,SFO t+6
-persistence,1.0,1.0,1.0,1.0,1.0,1.0
-schedule LR,3.53,2.29,3.66,2.74,4.15,2.0
-full LR,5.4,2.6,5.89,2.94,6.88,4.4
-random forest,5.99,3.0,6.05,3.96,6.96,4.26
-XGBoost,6.1,2.47,6.44,4.1,7.47,4.65
